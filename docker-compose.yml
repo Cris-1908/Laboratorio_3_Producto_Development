@@ -1,0 +1,30 @@
+services:
+  api:
+    build: .
+    image: novadistribuidora:lab3
+    env_file: .env
+    environment:
+      DATOS_DIR: /app/data
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+    ports: ["8000:8000"]
+    volumes:
+      - ./data:/app/data:ro
+      - ./evidencia:/app/evidencia
+    depends_on: [mlflow]   # solo orden de arranque: la API funciona aunque MLflow caiga
+    restart: unless-stopped
+
+  mlflow:
+    image: novadistribuidora:lab3   # la construye el servicio api
+    pull_policy: never
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+      --allowed-hosts mlflow:5000,localhost:5000,127.0.0.1:5000
+    ports: ["127.0.0.1:5000:5000"]
+    volumes:
+      - mlflow:/mlflow
+    restart: unless-stopped
+
+volumes:
+  mlflow:

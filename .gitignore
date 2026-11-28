@@ -1,0 +1,11 @@
+.env
+data/*
+!data/.gitkeep
+__pycache__/
+.pytest_cache/
+.venv/
+mlflow.db
+mlflow_local.db
+mlruns/
+mlartifacts/
+*.zip

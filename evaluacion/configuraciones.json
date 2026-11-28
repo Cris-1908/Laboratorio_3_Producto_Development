@@ -1,0 +1,11 @@
+[
+  {"nombre": "reglas_sin_modelo", "extractor": "reglas"},
+  {"nombre": "luna_v1", "openrouter_model": "openai/gpt-6-luna", "prompt_version": "v1", "verificador_catalogo": false},
+  {"nombre": "luna_v2_sin_verificador", "openrouter_model": "openai/gpt-6-luna", "prompt_version": "v2", "verificador_catalogo": false},
+  {"nombre": "luna_v2", "openrouter_model": "openai/gpt-6-luna", "prompt_version": "v2", "verificador_catalogo": true},
+  {"nombre": "gemini35lite_v2", "openrouter_model": "google/gemini-3.5-flash-lite", "prompt_version": "v2", "verificador_catalogo": true},
+  {"nombre": "haiku55_v2", "openrouter_model": "anthropic/claude-haiku-5.5", "prompt_version": "v2", "verificador_catalogo": true},
+  {"nombre": "luna_v3", "openrouter_model": "openai/gpt-6-luna", "prompt_version": "v3", "verificador_catalogo": true},
+  {"nombre": "gemini35lite_v3", "openrouter_model": "google/gemini-3.5-flash-lite", "prompt_version": "v3", "verificador_catalogo": true},
+  {"nombre": "haiku55_v3", "openrouter_model": "anthropic/claude-haiku-5.5", "prompt_version": "v3", "verificador_catalogo": true}
+]
